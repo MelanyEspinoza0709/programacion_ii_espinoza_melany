@@ -1,0 +1,110 @@
+<odoo>
+  <data>
+    <record model="ir.ui.view" id="view_gestion_equipos_equipo_list">
+      <field name="name">gestion_equipos.equipo.list</field>
+      <field name="model">gestion_equipos.equipo</field>
+      <field name="arch" type="xml">
+        <list decoration-success="estado == 'activo'"
+              decoration-muted="estado == 'inactivo'">
+          <field name="name"/>
+          <field name="tipo"/>
+          <field name="marca"/>
+          <field name="modelo"/>
+          <field name="numero_serie"/>
+          <field name="estado"/>
+          <field name="cantidad"/>
+          <field name="costo_total"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_gestion_equipos_equipo_form">
+      <field name="name">gestion_equipos.equipo.form</field>
+      <field name="model">gestion_equipos.equipo</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <group>
+                <field name="name"/>
+                <field name="tipo"/>
+                <field name="marca"/>
+                <field name="modelo"/>
+                <field name="numero_serie"/>
+              </group>
+              <group>
+                <field name="fecha_adquisicion"/>
+                <field name="estado"/>
+                <field name="usuario_asignado_id"/>
+              </group>
+            </group>
+            <group>
+              <field name="cantidad"/>
+              <field name="costo_unitario"/>
+              <field name="costo_total"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_gestion_equipos_equipo">
+      <field name="name">Equipos</field>
+      <field name="res_model">gestion_equipos.equipo</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <record model="ir.ui.view" id="view_equipos_prestamo_marca_list">
+      <field name="name">equipos_prestamo.marca.list</field>
+      <field name="model">equipos_prestamo.marca</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="codigo"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_equipos_prestamo_marca_form">
+      <field name="name">equipos_prestamo.marca.form</field>
+      <field name="model">equipos_prestamo.marca</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="codigo"/>
+              <field name="description"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_equipos_prestamo_marca">
+      <field name="name">Marcas</field>
+      <field name="res_model">equipos_prestamo.marca</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+      id="menu_equipo_prestamos_root"
+      name="Préstamos de Equipos"
+      sequence="20"
+    />
+    <menuitem
+      id="menu_gestion_equipos_equipo"
+      name="Equipos"
+      parent="menu_equipo_prestamos_root"
+      action="action_gestion_equipos_equipo"
+      sequence="20"
+    />
+    <menuitem
+      id="menu_equipos_prestamo_marca"
+      name="Marcas"
+      parent="menu_equipo_prestamos_root"
+      action="action_equipos_prestamo_marca"
+      sequence="30"
+    />
+  </data>
+</odoo>
