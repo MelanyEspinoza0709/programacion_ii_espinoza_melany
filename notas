@@ -1,0 +1,1 @@
+cd odoo19-dev && ./start-odoo.sh --stop-after-init --no-http -u equipos_prestamo -d odoo19_dev

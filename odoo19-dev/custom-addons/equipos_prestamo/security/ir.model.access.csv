@@ -1,4 +1,8 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_estacionamiento_cliente,estacionamiento.cliente,model_estacionamiento_cliente,base.group_user,1,1,1,1
-access_gestion_equipos_equipos,gestion_equipos.equipos,model_gestion_equipos_equipo,base.group_user,1,1,1,1
+access_equipo_prestamos_equipo,equipo.prestamos.equipo,model_equipo_prestamos_equipo,base.group_user,1,1,1,1
 access_equipos_prestamo_marca,equipos_prestamo.marca,model_equipos_prestamo_marca,base.group_user,1,1,1,1
+access_estacionamiento_vehiculo,estacionamiento.vehiculo,model_estacionamiento_vehiculo,base.group_user,1,1,1,1
+access_equipos_prestamo_etiqueta,equipos_prestamo.etiqueta,model_equipos_prestamo_etiqueta,base.group_user,1,1,1,1
+access_equipo_prestamos_prestamo,equipo.prestamos.prestamo,model_equipo_prestamos_prestamo,base.group_user,1,1,1,1
+
