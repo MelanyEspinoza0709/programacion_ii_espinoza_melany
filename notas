@@ -1,3 +1,12 @@
+
+estion prestamo notas.txE
+para actualizar el modulo
+
+python odoo/odoo-bin-config-odoo-dev.conf -u equipo prestamos -d odoo19 dev-stop-after-init
+
+para actualizar el modulo
+
+python odoo/odoo-bin-config-odoo-dev.confu equipo prestamos -d odoo19 dev-stop-after-init
 cd odoo19-dev && ./start-odoo.sh --stop-after-init --no-http -u equipos_prestamo -d odoo19_dev
 
 Para iniciar Odoo:

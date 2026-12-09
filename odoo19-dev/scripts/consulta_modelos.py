@@ -1,3 +1,4 @@
+#clase 12-08-2026
 #Inicia de modelo 
 Equipo=env['equipo.prestamos.equipo']
 #recuperar datos de la base de datos
@@ -59,6 +60,7 @@ for prestamo in equipos:
     if(prestamo.equipo_id):
         print("Categoría:"+prestamo.equipo_id.categoria)
         
+#clase 12-09-2026
 # Contexto usuario
 env.user.name
 
