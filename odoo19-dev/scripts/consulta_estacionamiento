@@ -1,0 +1,254 @@
+>>> Cliente = env['estacionamiento.cliente']
+>>> Vehiculo = env['estacionamiento.vehiculo']
+>>> clientes = Cliente.search([])
+>>> vehiculos = Vehiculo.search([])
+>>> cliente = Cliente.search([], limit=1)
+>>> if cliente:
+... print("Cliente:", cliente.name)
+  File "<console>", line 2
+    print("Cliente:", cliente.name)
+    ^^^^^
+IndentationError: expected an indented block after 'if' statement on line 1
+>>> if cliente:
+...     print("Cliente:", cliente.name)
+... else:
+...     print("No hay clientes registrados")
+... Ese error es por la indentación: el código después de `if cliente:` debe llevar espacios al inicio. En el Shell escribe:
+  File "<console>", line 5
+    Ese error es por la indentación: el código después de `if cliente:` debe llevar espacios al inicio. En el Shell escribe:
+    ^^^
+SyntaxError: invalid syntax
+>>> 
+>>> ```python
+  File "<console>", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+>>> if cliente:
+...     print("Cliente:", cliente.name)
+... else:
+...     print("No hay clientes registrados")
+... ```
+  File "<console>", line 5
+    ```
+    ^
+SyntaxError: invalid syntax
+>>> 
+>>> La línea `print` debe quedar indentada debajo del `if` y del `else`. También puedes hacerlo en una sola línea:
+  File "<console>", line 1
+    La línea `print` debe quedar indentada debajo del `if` y del `else`. También puedes hacerlo en una sola línea:
+       ^^^^^
+SyntaxError: invalid syntax
+>>> 
+>>> ```python
+  File "<console>", line 1
+    ```python
+    ^
+SyntaxError: invalid syntax
+>>> print("Cliente:", cliente.name if cliente else "No hay clientes registrados")
+Cliente: Maria Borja
+>>> if cliente:
+...     print("Cliente:", cliente.name)
+... else:
+...     print("No hay clientes registrados")
+... print("Cliente:", cliente.name if cliente else "No hay clientes registrados")
+  File "<console>", line 5
+    print("Cliente:", cliente.name if cliente else "No hay clientes registrados")
+    ^^^^^
+SyntaxError: invalid syntax
+>>> if cliente:
+...     print("Cliente:", cliente.name)
+... else:
+...     print("No hay clientes registrados")
+... 
+Cliente: Maria Borja
+>>> print("Cliente:", cliente.name if cliente else "No hay clientes registrados")
+Cliente: Maria Borja
+>>> vehiculo = Vehiculo.search([], limit=1)
+>>> if vehiculo:
+...     print("Placa:", vehiculo.placa)
+... else:
+...     print("No hay vehículos registrados")
+... 
+Placa: PCD-5678
+>>> clientes.ids
+[2, 5, 1, 4, 3]
+>>> vehiculos.ids
+[2, 4, 3, 5, 1]
+>>> 
+>>> 
+>>> Cliente.search([]).mapped('name')
+['Maria Borja', 'Camilo Cabezas', 'Melany Espinoza', 'Leo Lopez', 'Sofia Vargas']
+>>> Vehiculo.search([]).mapped('placa')
+['PCD-5678', 'PJK-3456', 'PFG-9012', 'PLM-7890', 'PBA-1234']
+>>> len(Cliente.search([]))
+5
+>>> len(Vehiculo.search([]))
+5
+>>> 
+>>> 
+>>> vehiculos.filtered(lambda v: v.anio >= 2020)
+estacionamiento.vehiculo(2, 4, 3, 5, 1)
+>>> vehiculos.sorted(key=lambda v: (v.marca, v.modelo, v.placa))
+estacionamiento.vehiculo(2, 4, 3, 5, 1)
+>>> clientes.sorted(key=lambda c: (c.apellido, c.nombre))
+estacionamiento.cliente(2, 5, 1, 4, 3)
+>>> 
+>>> 
+>>> a = Vehiculo.search([], limit=3)
+>>> b = Vehiculo.search([], offset=1, limit=2)
+>>> a | b
+estacionamiento.vehiculo(2, 4, 3)
+>>> a & b
+estacionamiento.vehiculo(4, 3)
+>>> a - b
+estacionamiento.vehiculo(2,)
+>>> 
+>>> 
+>>> for v in Vehiculo.search([]):
+...     print("Placa:", v.placa)
+...     print("Marca:", v.marca)
+...     print("Modelo:", v.modelo)
+...     print("Cliente:", v.cliente_id.name)
+... 
+Placa: PCD-5678
+Marca: Chevrolet
+Modelo: Sail
+Cliente: Maria Borja
+Placa: PJK-3456
+Marca: Hyundai
+Modelo: Tucson
+Cliente: Camilo Cabezas
+Placa: PFG-9012
+Marca: KIA
+Modelo: Sportage
+Cliente: Leo Lopez
+Placa: PLM-7890
+Marca: Mazda
+Modelo: CX-5
+Cliente: Sofia Vargas
+Placa: PBA-1234
+Marca: Toyota
+Modelo: Corolla
+Cliente: Melany Espinoza
+>>> 
+>>> 
+>>> for c in Cliente.search([]):
+...     print("Nombre:", c.name)
+...     print("Cédula:", c.cedula)
+... 
+Nombre: Maria Borja
+Cédula: 1715200349
+Nombre: Camilo Cabezas
+Cédula: 175264895
+Nombre: Melany Espinoza
+Cédula: 1753646247
+Nombre: Leo Lopez
+Cédula: 1735462748
+Nombre: Sofia Vargas
+Cédula: 1253647189
+>>> 
+>>> 
+>>> env.user.name
+'OdooBot'
+>>> env.ref("base.group_user")
+res.groups(1,)
+>>> env.context
+{'lang': 'en_US', 'tz': False, 'uid': 1}
+>>> 
+>>> 
+>>> Vehiculo.search([('marca', '=', 'Toyota')])
+estacionamiento.vehiculo(1,)
+>>> Vehiculo.search([('marca', 'ilike', 'toyota')])
+estacionamiento.vehiculo(1,)
+>>> Vehiculo.search([('anio', '>=', 2020)])
+estacionamiento.vehiculo(2, 4, 3, 5, 1)
+>>> Vehiculo.search([
+...     ('marca', '=', 'Toyota'),
+...     ('anio', '>=', 2020),
+... ])
+estacionamiento.vehiculo(1,)
+>>> 
+>>> Vehiculo.search_count([
+...     ('marca', '=', 'Toyota'),
+...     ('anio', '>=', 2020),
+... ])
+1
+>>> 
+>>> 
+>>> Vehiculo.search([('cliente_id.cedula', '=', '1234567890')])
+estacionamiento.vehiculo()
+>>> Vehiculo.search([('marca', 'in', ['Toyota', 'Honda'])])
+estacionamiento.vehiculo(1,)
+>>> Vehiculo.search([('marca', 'not in', ['Toyota', 'Honda'])])
+estacionamiento.vehiculo(2, 4, 3, 5)
+>>> Vehiculo.search_count([('placa', 'like', 'AB')])
+0
+>>> Vehiculo.search_count([('marca', 'ilike', 'toyota')])
+1
+>>> Vehiculo.search_count([('marca', 'not ilike', 'toyota')])
+4
+>>> Vehiculo.search_count([('marca', 'not like', 'Toyota')])
+4
+>>> 
+>>> 
+>>> Vehiculo.search_count([('id', '>=', 3)])
+3
+>>> Vehiculo.search_count([('id', '<=', 3)])
+3
+>>> Vehiculo.search_count([('id', '<', 3)])
+2
+>>> Vehiculo.search_count([('id', '>', 3)])
+2
+>>> Vehiculo.search([
+...     '|',
+...     ('marca', '=', 'Toyota'),
+...     ('color', '=', 'rojo'),
+... ])
+estacionamiento.vehiculo(2, 1)
+>>> 
+>>> 
+>>> Vehiculo.sudo().search_count([])
+5
+>>> 
+>>> def dominio_vehiculos(marca=None, desde_anio=None):
+...     filtro = []
+... 
+>>>     if marca:
+  File "<console>", line 1
+    if marca:
+IndentationError: unexpected indent
+>>>         filtro.append(('marca', '=', marca))
+  File "<console>", line 1
+    filtro.append(('marca', '=', marca))
+IndentationError: unexpected indent
+>>> 
+>>>     if desde_anio:
+  File "<console>", line 1
+    if desde_anio:
+IndentationError: unexpected indent
+>>>         filtro.append(('anio', '>=', desde_anio))
+  File "<console>", line 1
+    filtro.append(('anio', '>=', desde_anio))
+IndentationError: unexpected indent
+>>> 
+>>>     return Vehiculo.search(filtro)
+  File "<console>", line 1
+    return Vehiculo.search(filtro)
+IndentationError: unexpected indent
+>>> 
+>>> 
+>>> def dominio_vehiculos(marca=None, desde_anio=None):
+...     filtro = []
+...     if marca:
+...         filtro.append(('marca', '=', marca))
+...     if desde_anio:
+...         filtro.append(('anio', '>=', desde_anio))
+...     return Vehiculo.search(filtro)
+... 
+>>> dominio_vehiculos(marca='Toyota', desde_anio=2020)
+estacionamiento.vehiculo(1,)
+>>> 
+>>> 
+>>> 
+
