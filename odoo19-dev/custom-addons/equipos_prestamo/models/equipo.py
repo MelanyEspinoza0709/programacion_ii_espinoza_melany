@@ -24,3 +24,7 @@ class EquipoPrestamo(models.Model):
         inverse_name='equipo_id',
         string='Historial de préstamos',
     )
+    
+    Vehiculo = env['estacionamiento.vehiculo']
+
+Vehiculo.create([{'cliente_id': cliente.id,'marca': 'Toyota','modelo': 'Corolla','anio': 2020,'placa': 'ABC123','color': 'Blanco',},{'cliente_id': cliente.id,'marca': 'Honda','modelo': 'Civic','anio': 2022,'placa': 'DEF456','color': 'Negro',},])
