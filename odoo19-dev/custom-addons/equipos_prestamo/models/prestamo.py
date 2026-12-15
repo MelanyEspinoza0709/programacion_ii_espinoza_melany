@@ -1,4 +1,6 @@
 # models/prestamo.py
+from email.policy import default
+
 from odoo import fields, models
 
 class Prestamo(models.Model):
@@ -45,4 +47,9 @@ class Prestamo(models.Model):
         column1='prestamo_id',
         column2='etiqueta_id',
         string='Etiquetas',
+    )
+
+    dias_atraso = fields.Integer(
+        string='Días de atraso',
+        default=0,
     )

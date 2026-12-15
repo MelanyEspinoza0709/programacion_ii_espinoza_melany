@@ -1,0 +1,24 @@
+# Proyecto Odoo
+cd /home/alumnos/Documentos/programacion_ii_espinoza_melany/odoo19-dev
+
+# Iniciar Odoo
+./start-odoo.sh
+
+# Actualizar el módulo equipos_prestamo
+./start-odoo.sh -u equipos_prestamo -d odoo19_dev --stop-after-init
+
+# Abrir consola shell de Odoo
+venv/bin/python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev
+
+# Entrar a las consultas
+cd /home/alumnos/Documentos/programacion_ii_espinoza_melany/odoo19-dev/scripts
+
+# Ruta del módulo personalizado
+/home/alumnos/Documentos/programacion_ii_espinoza_melany/odoo19-dev/custom-addons/equipos_prestamo
+
+# Activar el entorno virtual
+source /home/alumnos/Documentos/programacion_ii_espinoza_melany/odoo19-dev/venv/bin/activate
+
+
+exec(open('/home/alumnos/Documentos/programacion_ii_espinoza_melany/odoo19-dev/custom-addons/equipos_prestamo/scripts/2_listar_equipos.py').read())
+exec(open('ruta/archivo.py).read())
