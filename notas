@@ -1,22 +1,21 @@
 
-estion prestamo notas.txE
-para actualizar el modulo
+# Proyecto Odoo
+cd /home/alumnos/Documentos/programacion_ii_espinoza_melany/odoo19-dev
 
-python odoo/odoo-bin-config-odoo-dev.conf -u equipo prestamos -d odoo19 dev-stop-after-init
+# Iniciar Odoo
+./start-odoo.sh
 
-para actualizar el modulo
+# Actualizar el módulo equipos_prestamo
+./start-odoo.sh -u equipos_prestamo -d odoo19_dev --stop-after-init
 
-python odoo/odoo-bin-config-odoo-dev.confu equipo prestamos -d odoo19 dev-stop-after-init
-cd odoo19-dev && ./start-odoo.sh --stop-after-init --no-http -u equipos_prestamo -d odoo19_dev
+# Entrar a la consola de Odoo
+venv/bin/python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev
 
-Para iniciar Odoo:
+# Entrar a las consultas
+cd /home/alumnos/Documentos/programacion_ii_espinoza_melany/odoo19-dev/scripts
 
-/home/alumnos/odoo19-dev/start_odoo.sh --dev=
+# Ruta del módulo personalizado
+/home/alumnos/Documentos/programacion_ii_espinoza_melany/odoo19-dev/custom-addons/equipos_prestamo
 
-Para actualizar el módulo:
-
-/home/alumnos/odoo19-dev/start_odoo.sh -u equipo_prestamos -d odoo19_dev --stop-after-init --dev=
-
- python odoo/odoo- bin shell --config= odoo-dev.conf-d odoo19_dev
-
-
+# Activar el entorno virtual
+source /home/alumnos/Documentos/programacion_ii_espinoza_melany/odoo19-dev/venv/bin/activate

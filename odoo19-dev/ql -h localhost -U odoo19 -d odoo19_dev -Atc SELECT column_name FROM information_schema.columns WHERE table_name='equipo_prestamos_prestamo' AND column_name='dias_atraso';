@@ -1,0 +1,26 @@
+                                                Table "public.equipo_prestamos_prestamo"
+          Column           |            Type             | Collation | Nullable |                        Default                        
+---------------------------+-----------------------------+-----------+----------+-------------------------------------------------------
+ id                        | integer                     |           | not null | nextval('equipo_prestamos_prestamo_id_seq'::regclass)
+ equipo_id                 | integer                     |           | not null | 
+ solicitante_id            | integer                     |           | not null | 
+ create_uid                | integer                     |           |          | 
+ write_uid                 | integer                     |           |          | 
+ estado                    | character varying           |           | not null | 
+ fecha_prestamo            | date                        |           | not null | 
+ fecha_devolucion_esperada | date                        |           |          | 
+ fecha_devolucion_real     | date                        |           |          | 
+ create_date               | timestamp without time zone |           |          | 
+ write_date                | timestamp without time zone |           |          | 
+Indexes:
+    "equipo_prestamos_prestamo_pkey" PRIMARY KEY, btree (id)
+    "equipo_prestamos_prestamo__equipo_id_index" btree (equipo_id)
+    "equipo_prestamos_prestamo__solicitante_id_index" btree (solicitante_id)
+Foreign-key constraints:
+    "equipo_prestamos_prestamo_create_uid_fkey" FOREIGN KEY (create_uid) REFERENCES res_users(id) ON DELETE SET NULL
+    "equipo_prestamos_prestamo_equipo_id_fkey" FOREIGN KEY (equipo_id) REFERENCES equipo_prestamos_equipo(id) ON DELETE RESTRICT
+    "equipo_prestamos_prestamo_solicitante_id_fkey" FOREIGN KEY (solicitante_id) REFERENCES res_partner(id) ON DELETE RESTRICT
+    "equipo_prestamos_prestamo_write_uid_fkey" FOREIGN KEY (write_uid) REFERENCES res_users(id) ON DELETE SET NULL
+Referenced by:
+    TABLE "equipo_prestamos_prestamo_etiqueta_rel" CONSTRAINT "equipo_prestamos_prestamo_etiqueta_rel_prestamo_id_fkey" FOREIGN KEY (prestamo_id) REFERENCES equipo_prestamos_prestamo(id) ON DELETE CASCADE
+

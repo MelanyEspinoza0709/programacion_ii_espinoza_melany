@@ -196,3 +196,9 @@ Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo', 'categori
 
 
 env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'],aggregates=['id:count'])
+
+
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:sum'])
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:avg'])
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:min','dias_atraso:min'])
+
