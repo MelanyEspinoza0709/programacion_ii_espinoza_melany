@@ -10,6 +10,11 @@ class Cliente(models.Model):
     cedula = fields.Char(string='Cédula', required=True)
     telefono = fields.Char(string='Teléfono')
     correo = fields.Char(string='Correo electrónico')
+    vehiculo_ids = fields.One2many(
+        'estacionamiento.vehiculo',
+        'cliente_id',
+        string='Vehículos',
+    )
     name = fields.Char(
         string='Nombre completo',
         compute='_compute_name',
