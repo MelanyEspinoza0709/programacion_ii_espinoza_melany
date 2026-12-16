@@ -18,6 +18,7 @@ class Vehiculo(models.Model):
     anio = fields.Integer(string='Año', required=True)
     placa = fields.Char(string='Placa', required=True)
     color = fields.Char(string='Color', required=True)
+    valor_vehiculo = fields.Float(string='Valor del vehículo (USD)', default=0.0)
 
     _placa_unique = models.Constraint(
         'UNIQUE(placa)',
